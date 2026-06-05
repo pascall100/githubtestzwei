@@ -1,0 +1,362 @@
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #00101f;
+    color: white;
+}
+
+canvas {
+    display: block;
+    cursor: crosshair;
+}
+
+/* ==================== MODERNE SETUP CARD ==================== */
+#setup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 480px;
+    background: rgba(5, 25, 45, 0.88);
+    border-radius: 24px;
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(0, 200, 255, 0.15) inset;
+    overflow: hidden;
+    z-index: 100;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#setup-card {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.card-header h1 {
+    font-size: 28px;
+    margin: 0 0 8px 0;
+    background: linear-gradient(90deg, #00ccff, #44ddff);
+   
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(0, 204, 255, 0.5);
+}
+
+.subtitle {
+    color: #88ccff;
+    font-size: 15.5px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.card-section {
+    background: rgba(10, 35, 65, 0.65);
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 180, 255, 0.25);
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.card-section:hover {
+    background: rgba(15, 45, 80, 0.75);
+    border-color: rgba(0, 200, 255, 0.4);
+}
+
+.card-section h3 {
+    margin: 0 0 14px 0;
+    color: #00ddff;
+    font-size: 16.5px;
+    font-weight: 600;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 14.5px;
+    color: #a0d0ff;
+    font-weight: 500;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(0, 180, 255, 0.4);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: 0.2s;
+    margin-bottom: 8px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #00ccff;
+    box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.15);
+}
+
+/* ==================== BUTTON STYLES ==================== */
+
+/* Allgemeines Button-Styling */
+button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #00ccff, #0099cc);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 204, 255, 0.4);
+}
+
+/* Spezieller Start-Button (muss NACH dem allgemeinen button stehen!) */
+.start-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #00ccff, #0099ff);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 170, 255, 0.5);
+}
+
+/* ==================== RESTLICHE ELEMENTE ==================== */
+
+#toggle-hud-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 120;
+    padding: 6px 12px;
+    font-size: 13px;
+    background: rgba(0, 80, 120, 0.95);
+    border: 1px solid #00aaff;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    min-width: 80px;
+}
+
+#toggle-formation-btn {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    z-index: 120;
+    padding: 6px 12px;
+    font-size: 13px;
+    background: rgba(0, 100, 150, 0.95);
+    border: 1px solid #00aaff;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    min-width: 140px;
+}
+
+#color-picker {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 110;
+    background: rgba(0, 20, 40, 0.85);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 180, 255, 0.4);
+    display: none;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 360px;
+    padding: 16px;
+    background: rgba(0, 20, 40, 0.85);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    backdrop-filter: blur(12px);
+    display: block;
+    z-index: 90;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.warning {
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 15.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.warning.critical {
+    animation: criticalPulse 0.8s ease-in-out 4;
+}
+
+@keyframes criticalPulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+.controls {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 12px;
+}
+
+#shark-types-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.shark-card {
+    background: rgba(0, 30, 60, 0.6);
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid rgba(0, 180, 255, 0.3);
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.shark-card:hover {
+    background: rgba(0, 40, 80, 0.8);
+    transform: translateY(-2px);
+}
+
+.shark-card.selected {
+    background: rgba(0, 60, 120, 0.9);
+    border-color: #00ccff;
+}
+
+.shark-card input[type="checkbox"] {
+    display: none;
+}
+
+.shark-card-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#shark-counts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.count-card {
+    background: rgba(0, 30, 60, 0.5);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 180, 255, 0.2);
+}
+
+.count-card label {
+    display: block;
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.count-card input {
+    width: 50px;
+    padding: 5px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(0, 180, 255, 0.4);
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+}
+
+#shark-info-preview {
+    background: rgba(0, 30, 60, 0.7);
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 4px solid #00ccff;
+    display: none;
+    margin-top: 10px;
+    text-align: left;
+    font-size: 13px;
+}
+
+#shark-info-preview h3 {
+    margin: 0 0 5px 0;
+    color: #00ccff;
+    font-size: 15px;
+}
+
+#shark-info-preview p {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+}
+
+.danger-1 { border-left: 3px solid #06d6a0; }
+.danger-2 { border-left: 3px solid #ffd166; }
+.danger-3 { border-left: 3px solid #ff6b6b; }
+
+#formation-buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+#formation-buttons button {
+    width: auto;
+    min-width: 80px;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: rgba(0, 120, 200, 0.7);
+    border: 1px solid #00aaff;
+}
+
+#formation-buttons button:hover {
+    background: rgba(0, 150, 255, 0.9);
+}
+
+#formation-hint {
+    font-size: 12px;
+    color: #00ccff;
+    margin-top: 5px;
+    text-align: center;
+    font-style: italic;
+}
